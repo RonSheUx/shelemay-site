@@ -129,7 +129,17 @@ h2{font-weight:300;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacin
 .contact{color:#fff;text-align:center;padding:clamp(64px,9vw,120px) 24px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .contact .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .contact .glass{color:#fff;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
-.mail{font-size:15px;opacity:.85}
+.cform{width:100%;max-width:620px;display:flex;flex-direction:column;gap:12px;margin-top:10px;text-align:left;text-shadow:none}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.02em;opacity:.95}
+.cform input,.cform textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:12px 16px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid #d79a6a;outline-offset:2px}
+.cform .row{justify-content:flex-start;margin-top:4px}
+.cform button{border:0;cursor:pointer;font-family:inherit}
+.cform button[disabled]{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstat{min-height:1.4em;margin:0;font-size:15px}
+@media(max-width:600px){.cform .two{grid-template-columns:1fr}}
 
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 40px;color:var(--mute);font-size:14px}
 .sym{width:32px;height:32px;color:var(--ink);display:block}
@@ -194,10 +204,22 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   <div class="field contact" id="contact">
     <h2>Let's talk.</h2>
     <p class="lede" style="margin:0">For roles, advisory and good conversations about growth.</p>
-    <div class="row">
-      <a class="pill white" id="mail" href="https://www.linkedin.com/in/ronsh/" data-u="ron" data-d="shelemay.com">Email me</a>
-      <a class="pill glass" href="https://www.linkedin.com/in/ronsh/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+    <form class="cform" id="cform" novalidate>
+      <input type="hidden" name="access_key" value="W3F_KEY">
+      <input type="hidden" name="subject" value="New message from shelemay.com">
+      <input type="hidden" name="from_name" value="shelemay.com">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="two">
+        <label><span>Name</span><input name="name" required autocomplete="name" maxlength="120"></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email" maxlength="200"></label>
+      </div>
+      <label><span>Message</span><textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+      <div class="row">
+        <button class="pill white" type="submit">Send message</button>
+        <a class="pill glass" href="https://www.linkedin.com/in/ronsh/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
+    </form>
   </div>
 
   <footer>
@@ -207,7 +229,19 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 </div>
 <script>
 {
-  const m=document.getElementById('mail');if(m){m.href='mailto:'+m.dataset.u+'@'+m.dataset.d}
+  const f=document.getElementById('cform'),st=document.getElementById('fstat');
+  if(f){f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){st.textContent='Please add your name, a valid email and a message.';f.reportValidity();return}
+    const b=f.querySelector('button');b.disabled=true;st.textContent='Sending…';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      const j=await r.json();
+      if(j.success){f.reset();st.textContent='Thanks. Your message is on its way, and I'll get back to you soon.'}
+      else{st.textContent='Something went wrong. Please try again, or reach me on LinkedIn.'}
+    }catch(_){st.textContent='Something went wrong. Please try again, or reach me on LinkedIn.'}
+    b.disabled=false;
+  })}
   const pairs=[
     ["Build our marketing function from zero.","Done. Team, stack and plan in 90 days."],
     ["Launch in a new market.","Positioning, pipeline, and the numbers to prove it."],
