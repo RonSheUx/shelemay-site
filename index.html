@@ -41,7 +41,8 @@ a{color:inherit}
 
 /* header */
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
-.wm{display:block;height:17px;width:auto;color:var(--ink)}
+header>a{display:flex;align-items:center;line-height:0}
+.wm{display:block;height:20px;width:auto;color:var(--ink)}
 nav{display:flex;gap:10px;align-items:center}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;transition:transform .2s,background .2s}
 .pill:hover{transform:translateY(-1px)}
@@ -151,7 +152,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 @media(max-width:900px){.about{grid-template-columns:1fr}.photo{max-width:480px}.cards{grid-template-columns:1fr}.card{min-height:300px}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
   nav .ghost{display:none}
-  .wm{height:14px}
+  .wm{height:17px}
   .stats{grid-template-columns:1fr}.stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .field{border-radius:20px}
