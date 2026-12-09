@@ -143,6 +143,10 @@ h2{font-weight:300;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacin
 
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 40px;color:var(--mute);font-size:14px}
 .sym{width:32px;height:32px;color:var(--ink);display:block}
+.fr{display:flex;align-items:center;gap:16px}
+.li{color:var(--mute);display:inline-flex;padding:6px;margin:-6px;border-radius:6px;transition:color .2s}
+.li:hover{color:#0a66c2}
+.li:focus-visible{outline:2px solid #d79a6a;outline-offset:2px}
 
 @media(max-width:900px){.about{grid-template-columns:1fr}.photo{max-width:480px}.cards{grid-template-columns:1fr}.card{min-height:300px}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){
@@ -164,7 +168,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   <header>
     <a href="#top" aria-label="Shelemay home"><svg class="wm" viewBox="0 0 1022 150" role="img" aria-label="SHELEMAY"><path transform="translate(-4.69 147.46)" fill="currentColor" d="M63.28125 2.05078125Q45.703125 2.05078125 32.666015625 -3.3203125Q19.62890625 -8.69140625 12.353515625 -19.3359375Q5.078125 -29.98046875 4.6875 -45.703125H34.375Q34.9609375 -38.4765625 38.671875 -33.544921875Q42.3828125 -28.61328125 48.6328125 -26.171875Q54.8828125 -23.73046875 62.98828125 -23.73046875Q70.80078125 -23.73046875 76.611328125 -25.9765625Q82.421875 -28.22265625 85.595703125 -32.275390625Q88.76953125 -36.328125 88.76953125 -41.69921875Q88.76953125 -46.58203125 85.888671875 -49.90234375Q83.0078125 -53.22265625 77.490234375 -55.56640625Q71.97265625 -57.91015625 64.0625 -59.765625L48.14453125 -63.671875Q29.78515625 -68.06640625 19.140625 -77.685546875Q8.49609375 -87.3046875 8.49609375 -103.41796875Q8.49609375 -116.6015625 15.673828125 -126.513671875Q22.8515625 -136.42578125 35.302734375 -141.943359375Q47.75390625 -147.4609375 63.671875 -147.4609375Q79.8828125 -147.4609375 91.943359375 -141.89453125Q104.00390625 -136.328125 110.791015625 -126.46484375Q117.578125 -116.6015625 117.7734375 -103.7109375H88.18359375Q87.40234375 -112.20703125 80.908203125 -116.9921875Q74.4140625 -121.77734375 63.37890625 -121.77734375Q55.95703125 -121.77734375 50.732421875 -119.677734375Q45.5078125 -117.578125 42.7734375 -113.8671875Q40.0390625 -110.15625 40.0390625 -105.37109375Q40.0390625 -100.29296875 43.1640625 -96.826171875Q46.2890625 -93.359375 51.513671875 -91.162109375Q56.73828125 -88.96484375 62.98828125 -87.5L75.9765625 -84.27734375Q85.44921875 -82.12890625 93.45703125 -78.564453125Q101.46484375 -75.0 107.373046875 -69.82421875Q113.28125 -64.6484375 116.50390625 -57.666015625Q119.7265625 -50.68359375 119.7265625 -41.6015625Q119.7265625 -28.22265625 113.037109375 -18.408203125Q106.34765625 -8.59375 93.75 -3.271484375Q81.15234375 2.05078125 63.28125 2.05078125ZM130.7890625 0.0V-145.5078125H161.453125V-85.44921875H223.953125V-145.5078125H254.6171875V0.0H223.953125V-60.15625H161.453125V0.0ZM270.3671875 0.0V-145.5078125H368.4140625V-120.1171875H301.03125V-85.9375H363.3359375V-61.03515625H301.03125V-25.390625H368.609375V0.0ZM383.28515625 0.0V-145.5078125H413.94921875V-25.390625H476.3515625V0.0ZM487.31640625 0.0V-145.5078125H585.36328125V-120.1171875H517.98046875V-85.9375H580.28515625V-61.03515625H517.98046875V-25.390625H585.55859375V0.0ZM600.234375 -145.5078125H638.22265625L678.26171875 -47.75390625H679.921875L720.05859375 -145.5078125H758.14453125V0.0H728.06640625V-94.7265625H726.89453125L689.1015625 -0.68359375H668.7890625L631.2890625 -94.921875H630.1171875V0.0H600.234375ZM798.8945312499999 0.0H765.9843749999999L816.1796874999999 -145.5078125H855.8281249999999L905.9257812499999 0.0H873.1132812499999L836.5898437499999 -112.3046875H835.4179687499999ZM796.9414062499999 -57.2265625H874.7734374999999V-33.203125H796.9414062499999ZM890.4257812499999 -145.5078125H924.8984374999999L958.1015624999999 -82.8125H959.4687499999999L992.6718749999999 -145.5078125H1027.14453125L974.1171874999999 -51.3671875V0.0H943.5507812499999V-51.3671875Z"/></svg></a>
     <nav>
-      <a class="pill ghost" href="https://www.linkedin.com/in/ronsh/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="pill dark" href="#contact">Get in touch</a>
     </nav>
   </header>
@@ -204,7 +207,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   <div class="field contact" id="contact">
     <h2>Let's talk.</h2>
     <p class="lede" style="margin:0">For roles, advisory and good conversations about growth.</p>
-    <form class="cform" id="cform" novalidate>
+    <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="2b6739c9-257c-4eb3-8ad8-1af465ab2ed4">
       <input type="hidden" name="subject" value="New message from shelemay.com">
       <input type="hidden" name="from_name" value="shelemay.com">
@@ -216,7 +219,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
       <label><span>Message</span><textarea name="message" rows="5" required maxlength="5000"></textarea></label>
       <div class="row">
         <button class="pill white" type="submit">Send message</button>
-        <a class="pill glass" href="https://www.linkedin.com/in/ronsh/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
     </form>
@@ -224,7 +226,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 
   <footer>
     <svg class="sym" viewBox="0 0 1000 1000" role="img" aria-label="SHLM monogram"><rect width="1000" height="1000" fill="currentColor"/><g fill="var(--bg)" transform="translate(207.48 843.04) scale(0.20917 -0.20917)"><path d="M622 1770Q435 1770 296.0 1826.5Q157 1883 79.5 1997.5Q2 2112 0 2286H344Q349 2215 383.5 2166.5Q418 2118 477.5 2093.0Q537 2068 617 2068Q690 2068 741.5 2088.0Q793 2108 821.0 2143.0Q849 2178 849 2224Q849 2266 823.0 2295.5Q797 2325 744.5 2347.5Q692 2370 610 2388L453 2424Q261 2468 150.0 2567.5Q39 2667 39 2838Q39 2976 114.0 3080.0Q189 3184 320.5 3242.0Q452 3300 622 3300Q795 3300 923.0 3241.5Q1051 3183 1121.0 3077.5Q1191 2972 1193 2833H847Q841 2913 783.5 2957.5Q726 3002 621 3002Q551 3002 504.5 2984.0Q458 2966 434.5 2934.0Q411 2902 411 2862Q411 2818 437.0 2787.0Q463 2756 512.5 2735.0Q562 2714 629 2699L756 2670Q866 2646 951.0 2606.0Q1036 2566 1094.5 2511.0Q1153 2456 1183.0 2384.0Q1213 2312 1213 2223Q1213 2081 1142.5 1979.5Q1072 1878 940.0 1824.0Q808 1770 622 1770Z"/><path d="M1491 1790V3280H1850V2682H2438V3280H2797V1790H2438V2389H1850V1790Z"/><path d="M0 0V1490H359V293H980V0Z"/><path d="M1130 1490H1576L1954 568H1971L2350 1490H2797V0H2444V916H2434L2074 10H1850L1493 919H1481V0H1130Z"/></g></svg>
-    <span>© 2026 Ron Shelemay</span>
+    <div class="fr">
+      <a class="li" href="https://www.linkedin.com/in/ronsh/" target="_blank" rel="noopener" aria-label="Ron Shelemay on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <span>© 2026 Ron Shelemay</span>
+    </div>
   </footer>
 </div>
 <script>
@@ -237,7 +242,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
     try{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
       const j=await r.json();
-      if(j.success){f.reset();st.textContent='Thanks. Your message is on its way, and I'll get back to you soon.'}
+      if(j.success){f.reset();st.textContent='Thanks. Your message is on its way, and I’ll get back to you soon.'}
       else{st.textContent='Something went wrong. Please try again, or reach me on LinkedIn.'}
     }catch(_){st.textContent='Something went wrong. Please try again, or reach me on LinkedIn.'}
     b.disabled=false;
